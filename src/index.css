@@ -1,4 +1,5 @@
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
 
 @layer base {
   html {
@@ -6,8 +7,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
+  body {
+    min-width: 320px;
+    background: #f4f6f2;
+    color: #1e293b;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid #708000;
     outline-offset: 2px;
   }
 
@@ -19,6 +36,171 @@
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .auth-shell {
+    background:
+      radial-gradient(circle at 20% 10%, rgb(209 229 17 / 0.18), transparent 27rem),
+      linear-gradient(140deg, #16383b 0%, #0b2427 100%);
+  }
+
+  .input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.75rem 0.875rem;
+    color: #0f172a;
+    font-size: 0.875rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .input:focus {
+    border-color: #738000;
+    box-shadow: 0 0 0 3px rgb(209 229 17 / 0.18);
+    outline: none;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .danger-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: transform 150ms ease, opacity 150ms ease, background 150ms ease;
+  }
+
+  .primary-button {
+    background: #d1e511;
+    color: #102f32;
+  }
+
+  .primary-button:hover:not(:disabled) {
+    background: #bed10a;
+    transform: translateY(-1px);
+  }
+
+  .secondary-button {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #304d50;
+  }
+
+  .secondary-button:hover:not(:disabled) {
+    border-color: #809497;
+    background: #f8fafc;
+  }
+
+  .danger-button {
+    min-width: 2.75rem;
+    background: #fef2f2;
+    color: #dc2626;
+  }
+
+  .icon-button {
+    display: inline-grid;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.75rem;
+    color: #475569;
+    transition: background 150ms ease;
+  }
+
+  .icon-button:hover {
+    background: #f1f5f9;
+  }
+
+  .small-button {
+    border-radius: 0.55rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
+  }
+
+  .page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .page-heading h2 {
+    color: #0f172a;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .page-heading p {
+    margin-top: 0.3rem;
+    color: #64748b;
+    font-size: 0.875rem;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  th {
+    padding: 0.75rem 1rem;
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  td {
+    border-top: 1px solid #f1f5f9;
+    padding: 1rem;
+    color: #334155;
+    vertical-align: middle;
+  }
+
+  .form-error {
+    border: 1px solid #fecaca;
+    border-radius: 0.75rem;
+    background: #fef2f2;
+    padding: 0.75rem 1rem;
+    color: #b91c1c;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 639px) {
+    .page-heading {
+      flex-direction: column;
+    }
+
+    .page-heading > button {
+      width: 100%;
     }
   }
 }
