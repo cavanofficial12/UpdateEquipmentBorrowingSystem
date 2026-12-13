@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Manage ICT lab equipment borrowing, returns, users, and inventory with responsive portals for borrowers, staff, and administrators.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
